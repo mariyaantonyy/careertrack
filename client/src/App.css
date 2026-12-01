@@ -1,0 +1,81 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6fb;
+  color: #222;
+}
+
+header {
+  background-color: #242b45;
+  color: white;
+  padding: 25px 40px;
+}
+
+header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+header p {
+  color: #cbd0df;
+}
+
+main {
+  padding: 35px 40px;
+}
+
+main h2 {
+  margin-bottom: 20px;
+  margin-top: 10px;
+}
+
+main div {
+  display: inline-block;
+  background-color: white;
+  width: 220px;
+  padding: 25px;
+  margin-right: 20px;
+  margin-bottom: 30px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+main div h3 {
+  color: #666;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+main div p {
+  font-size: 30px;
+  font-weight: bold;
+  color: #4c63d2;
+}
+.stat-card {
+  display: inline-block;
+  background-color: white;
+  width: 220px;
+  padding: 25px;
+  margin-right: 20px;
+  margin-bottom: 30px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card h3 {
+  color: #666;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.stat-card p {
+  font-size: 30px;
+  font-weight: bold;
+  color: #4c63d2;
+}
