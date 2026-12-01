@@ -9,6 +9,7 @@ function App() {
   const [company, setCompany] = useState("");
   const [role, setRole] = useState("");
   const [status, setStatus] = useState("Applied");
+  const [editIndex, setEditIndex] = useState(null);
 
   const [applications, setApplications] = useState([]);
 
@@ -32,7 +33,29 @@ function App() {
     setRole("");
     setStatus("Applied");
   }
+function editApplication(index) {
+  setCompany(applications[index].company);
+  setRole(applications[index].role);
+  setStatus(applications[index].status);
 
+  setEditIndex(index);
+}
+function updateApplication() {
+  const updatedApplications = [...applications];
+
+  updatedApplications[editIndex] = {
+    company: company,
+    role: role,
+    status: status
+  };
+
+  setApplications(updatedApplications);
+
+  setCompany("");
+  setRole("");
+  setStatus("Applied");
+  setEditIndex(null);
+}
   // Dashboard
   return (
     <div>
@@ -80,9 +103,9 @@ function App() {
             <option value="Offered">Offered</option>
           </select>
 
-          <button onClick={addApplication}>
-            Add Application
-          </button>
+          <button onClick={editIndex === null ? addApplication : updateApplication}>
+  {editIndex === null ? "Add Application" : "Update Application"}
+</button>
         </div>
 
         <h2>My Applications</h2>
@@ -105,6 +128,9 @@ function App() {
     >
       Delete
     </button>
+    <button onClick={() => editApplication(index)}>
+  Edit
+</button>
 
   </div>
 ))}
