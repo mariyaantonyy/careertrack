@@ -67,13 +67,25 @@ function updateApplication() {
       <main>
         <h2>Dashboard</h2>
 
-        <StatCard
-          title="Total Applications"
-          value={applications.length}
-        />
+<StatCard
+  title="Total Applications"
+  value={applications.length}
+/>
 
-        <StatCard title="Interviews" value="0" />
-        <StatCard title="Offers" value="0" />
+<StatCard
+  title="Interviews"
+  value={applications.filter(
+    (app) => app.status === "Interview"
+  ).length}
+/>
+
+<StatCard
+  title="Offers"
+  value={applications.filter(
+    (app) => app.status === "Offered"
+  ).length}
+/>
+
 
         <h2>Add New Application</h2>
 
@@ -111,26 +123,33 @@ function updateApplication() {
         <h2>My Applications</h2>
 
       
-{applications.map((app, index) => (
-  <div key={index}>
-    <h3>{app.company}</h3>
-    <p>{app.role}</p>
-    <p>{app.status}</p>
 
-    <button
-      onClick={() => {
+{applications.map((app, index) => (
+  <div className="application-card" key={index}>
+
+    <div>
+      <h3>{app.company}</h3>
+      <p>{app.role}</p>
+
+      <span className={`status ${app.status.toLowerCase()}`}>
+        {app.status}
+      </span>
+    </div>
+
+    <div className="card-buttons">
+      <button onClick={() => editApplication(index)}>
+        Edit
+      </button>
+
+      <button onClick={() => {
         const updatedApplications = applications.filter(
           (item, i) => i !== index
         );
-
         setApplications(updatedApplications);
-      }}
-    >
-      Delete
-    </button>
-    <button onClick={() => editApplication(index)}>
-  Edit
-</button>
+      }}>
+        Delete
+      </button>
+    </div>
 
   </div>
 ))}
