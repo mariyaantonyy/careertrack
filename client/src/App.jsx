@@ -33,25 +33,39 @@ useEffect(() => {
 }, []);
 
   // Add application function
-  function addApplication() {
+ async function addApplication() {
 
     if (company === "" || role === "") {
-      alert("Please enter company name and job role");
-      return;
+        alert("Please enter company name and job role");
+        return;
     }
 
     const newApplication = {
-      company: company,
-      role: role,
-      status: status
+        company: company,
+        role: role,
+        status: status
     };
 
-    setApplications([...applications, newApplication]);
+    try {
+        const response = await API.post(
+            "/api/applications",
+            newApplication
+        );
 
-    setCompany("");
-    setRole("");
-    setStatus("Applied");
-  }
+        setApplications([...applications, response.data]);
+
+        setCompany("");
+        setRole("");
+        setStatus("Applied");
+
+        alert("Application added successfully!");
+
+    } catch (error) {
+        console.log("Error adding application:", error);
+        alert("Failed to add application");
+    }
+}
+  
 function editApplication(index) {
   setCompany(applications[index].company);
   setRole(applications[index].role);
