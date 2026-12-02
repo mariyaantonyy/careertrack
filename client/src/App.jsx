@@ -1,7 +1,9 @@
 
 import "./App.css";
 import StatCard from "./components/StatCard";
-import { useState } from "react";
+
+import API from "./services/api";
+import { useState, useEffect } from "react";
 
 function App() {
 
@@ -14,6 +16,21 @@ function App() {
   const [applications, setApplications] = useState([]);
   const [search, setSearch] = useState("");
 const [filterStatus, setFilterStatus] = useState("All");
+const fetchApplications = async () => {
+    try {
+        const response = await API.get("/api/applications");
+
+        console.log("Applications received:", response.data);
+
+        setApplications(response.data);
+
+    } catch (error) {
+        console.log("Error fetching applications:", error);
+    }
+};
+useEffect(() => {
+    fetchApplications();
+}, []);
 
   // Add application function
   function addApplication() {
