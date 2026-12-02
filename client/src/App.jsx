@@ -12,6 +12,8 @@ function App() {
   const [editIndex, setEditIndex] = useState(null);
 
   const [applications, setApplications] = useState([]);
+  const [search, setSearch] = useState("");
+const [filterStatus, setFilterStatus] = useState("All");
 
   // Add application function
   function addApplication() {
@@ -56,6 +58,16 @@ function updateApplication() {
   setStatus("Applied");
   setEditIndex(null);
 }
+const filteredApplications = applications.filter((app) => {
+    const matchesSearch = app.company
+        .toLowerCase()
+        .includes(search.toLowerCase());
+
+    const matchesStatus =
+        filterStatus === "All" || app.status === filterStatus;
+
+    return matchesSearch && matchesStatus;
+});
   // Dashboard
   return (
     <div>
@@ -71,6 +83,26 @@ function updateApplication() {
   title="Total Applications"
   value={applications.length}
 />
+<div className="search-filter">
+    <input
+        type="text"
+        placeholder="Search by company name"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+    />
+
+    <select
+        value={filterStatus}
+        onChange={(e) => setFilterStatus(e.target.value)}
+    >
+        <option value="All">All Status</option>
+        <option value="Applied">Applied</option>
+        <option value="Shortlisted">Shortlisted</option>
+        <option value="Interview">Interview</option>
+        <option value="Rejected">Rejected</option>
+        <option value="Offered">Offered</option>
+    </select>
+</div>
 
 <StatCard
   title="Interviews"
@@ -124,7 +156,7 @@ function updateApplication() {
 
       
 
-{applications.map((app, index) => (
+{filteredApplications.map((app, index) => (
   <div className="application-card" key={index}>
 
     <div>
