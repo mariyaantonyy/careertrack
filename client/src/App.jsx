@@ -73,21 +73,62 @@ function editApplication(index) {
 
   setEditIndex(index);
 }
-function updateApplication() {
-  const updatedApplications = [...applications];
+async function updateApplication() {
+    const updatedApplication = {
+        company: company,
+        role: role,
+        status: status
+    };
 
-  updatedApplications[editIndex] = {
-    company: company,
-    role: role,
-    status: status
-  };
+    try {
+        const id = applications[editIndex].id;
 
-  setApplications(updatedApplications);
+        const response = await API.put(
+            `/api/applications/${id}`,
+            updatedApplication
+        );
 
-  setCompany("");
-  setRole("");
-  setStatus("Applied");
-  setEditIndex(null);
+        const updatedApplications = [...applications];
+
+        updatedApplications[editIndex] = response.data;
+
+        setApplications(updatedApplications);
+
+        setCompany("");
+        setRole("");
+        setStatus("Applied");
+        setEditIndex(null);
+
+        alert("Application updated successfully!");
+
+    } catch (error) {
+        console.log("Error updating application:", error);
+        alert("Failed to update application");
+    }
+}
+// Delete application function
+async function deleteApplication(index) {
+    const id = applications[index].id;
+
+    if (!window.confirm("Are you sure you want to delete this application?")) {
+        return;
+    }
+
+    try {
+        await API.delete(`/api/applications/${id}`);
+
+        const updatedApplications = applications.filter(
+            app => app.id !== id
+        );
+
+        setApplications(updatedApplications);
+
+        alert("Application deleted successfully!");
+
+    } catch (error) {
+        console.log("Error deleting application:", error);
+        alert("Failed to delete application");
+    }
 }
 const filteredApplications = applications.filter((app) => {
     const matchesSearch = app.company
@@ -212,6 +253,7 @@ const filteredApplications = applications.filter((app) => {
       }}>
         Delete
       </button>
+      
     </div>
 
   </div>
